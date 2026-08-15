@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HeartGuard AI | Intelligent Heart Health</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* =====================================================
+           PROFESSIONAL HOME PAGE
+        ===================================================== */
+
+        .medical-hero {
+            min-height: 88vh;
+            padding: 70px 7%;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 70px;
+            position: relative;
+        }
+
+        .hero-left {
+            animation: heroLeft 1s ease forwards;
+        }
+
+        @keyframes heroLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .medical-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 17px;
+            border-radius: 30px;
+            background: rgba(0, 180, 216, 0.10);
+            border: 1px solid rgba(0, 180, 216, 0.20);
+            color: #0f4c81;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .online-dot {
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: onlinePulse 1.5s infinite;
+        }
+
+        @keyframes onlinePulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(34,197,94,0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 7px rgba(34,197,94,0);
+            }
+        }
+
+        .medical-hero h1 {
+            font-size: clamp(44px, 5.5vw, 72px);
+            line-height: 1.05;
+            margin-bottom: 25px;
+            color: #0b2742;
+        }
+
+        .medical-hero h1 span {
+            display: block;
+            background: linear-gradient(
+                90deg,
+                #0f4c81,
+                #00a6c7,
+                #4361ee
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 620px;
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 27px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: #0f4c81;
+            background: white;
+            border: 1px solid #dbeafe;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .hero-secondary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(15,76,129,0.10);
+        }
+
+
+        /* =====================================================
+           MEDICAL VISUAL
+        ===================================================== */
+
+        .medical-visual {
+            min-height: 500px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: heroRight 1s ease forwards;
+        }
+
+        @keyframes heroRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .medical-ring {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,180,216,0.20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: ringFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes ringFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .medical-ring::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 1px dashed rgba(67,97,238,0.30);
+            animation: rotateMedical 18s linear infinite;
+        }
+
+        @keyframes rotateMedical {
+            from {
+                transform: rotate(0);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .medical-heart {
+            width: 205px;
+            height: 205px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffffff, #eef8fc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 105px;
+            box-shadow:
+                0 25px 70px rgba(15,76,129,0.16),
+                inset 0 0 35px rgba(0,180,216,0.08);
+            position: relative;
+            z-index: 3;
+            animation: heartBeatMedical 1.4s infinite;
+        }
+
+        @keyframes heartBeatMedical {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.10);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.07);
+            }
+
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        .medical-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: #00b4d8;
+            filter: blur(80px);
+            opacity: 0.20;
+        }
+
+
+        /* Floating medical cards */
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 18px 45px rgba(15,76,129,0.13);
+            border-radius: 16px;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 5;
+            animation: cardFloat 4s ease-in-out infinite;
+        }
+
+        .floating-card strong {
+            display: block;
+            color: #0f4c81;
+            font-size: 14px;
+        }
+
+        .floating-card small {
+            display: block;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        .floating-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            background: #eef8fc;
+        }
+
+        .card-one {
+            top: 55px;
+            left: 5px;
+        }
+
+        .card-two {
+            right: -10px;
+            top: 150px;
+            animation-delay: 1s;
+        }
+
+        .card-three {
+            bottom: 55px;
+            left: 35px;
+            animation-delay: 2s;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+
+        /* =====================================================
+           ECG
+        ===================================================== */
+
+        .ecg-monitor {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 330px;
+            padding: 13px 18px;
+            border-radius: 15px;
+            background: rgba(11,39,66,0.94);
+            box-shadow: 0 18px 40px rgba(11,39,66,0.20);
+            z-index: 6;
+        }
+
+        .ecg-top {
+            display: flex;
+            justify-content: space-between;
+            color: #cbd5e1;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .ecg-line {
+            color: #22c55e;
+            font-size: 18px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: ecgSlide 2s linear infinite;
+        }
+
+        @keyframes ecgSlide {
+            0% {
+                transform: translateX(-20px);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translateX(10px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(-20px);
+                opacity: 0.5;
+            }
+        }
+
+
+        /* =====================================================
+           TRUST BAR
+        ===================================================== */
+
+        .trust-bar {
+            margin: 0 7% 70px;
+            padding: 22px 30px;
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 35px rgba(15,23,42,0.06);
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .trust-item:last-child {
+            border-right: none;
+        }
+
+        .trust-icon {
+            font-size: 27px;
+        }
+
+        .trust-item strong {
+            display: block;
+            color: #0f4c81;
+            font-size: 14px;
+        }
+
+        .trust-item span {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+
+        /* =====================================================
+           SECTION HEADER
+        ===================================================== */
+
+        .professional-section {
+            padding: 90px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .section-label {
+            color: #00a6c7;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin-top: 12px;
+            font-size: clamp(32px,4vw,48px);
+            color: #0b2742;
+        }
+
+        .section-heading p {
+            margin-top: 15px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           FEATURE CARDS
+        ===================================================== */
+
+        .medical-features {
+            margin-top: 55px;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .medical-feature {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 32px;
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .medical-feature::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            right: -40px;
+            top: -40px;
+            border-radius: 50%;
+            background: rgba(0,180,216,0.06);
+        }
+
+        .medical-feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 55px rgba(15,76,129,0.11);
+            border-color: rgba(0,180,216,0.25);
+        }
+
+        .feature-number {
+            font-size: 13px;
+            color: #00a6c7;
+            font-weight: 800;
+        }
+
+        .medical-feature-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: #eef8fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 20px 0;
+        }
+
+        .medical-feature h3 {
+            color: #0f4c81;
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .medical-feature p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           HOW IT WORKS
+        ===================================================== */
+
+        .steps-section {
+            background: #f1f7fb;
+            padding: 90px 7%;
+        }
+
+        .steps {
+            max-width: 1050px;
+            margin: 55px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 65px;
+            height: 65px;
+            margin: auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,#0f4c81,#00b4d8);
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            box-shadow: 0 12px 30px rgba(0,180,216,0.25);
+        }
+
+        .step h3 {
+            margin: 20px 0 10px;
+            color: #0f4c81;
+        }
+
+        .step p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           HEALTHCARE CTA
+        ===================================================== */
+
+        .health-cta {
+            margin: 90px 7%;
+            padding: 60px;
+            border-radius: 30px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #0b2742,
+                    #0f4c81,
+                    #00a6c7
+                );
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .health-cta::before {
+            content: "♥";
+            position: absolute;
+            right: 40px;
+            bottom: -80px;
+            font-size: 280px;
+            opacity: 0.06;
+        }
+
+        .health-cta h2 {
+            font-size: clamp(30px,4vw,45px);
+            margin-bottom: 15px;
+        }
+
+        .health-cta p {
+            color: #dbeafe;
+            max-width: 620px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 27px;
+            background: white;
+            color: #0f4c81;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px) scale(1.03);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 950px) {
+
+            .medical-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .medical-visual {
+                min-height: 450px;
+            }
+
+            .trust-bar {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .trust-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .medical-features,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .health-cta {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .medical-hero {
+                padding: 50px 5%;
+            }
+
+            .medical-ring {
+                width: 300px;
+                height: 300px;
+            }
+
+            .medical-ring::before {
+                width: 240px;
+                height: 240px;
+            }
+
+            .medical-heart {
+                width: 160px;
+                height: 160px;
+                font-size: 80px;
+            }
+
+            .card-one {
+                left: -5px;
+            }
+
+            .card-two {
+                right: -5px;
+            }
+
+            .floating-card {
+                padding: 10px 12px;
+            }
+
+            .floating-card strong {
+                font-size: 11px;
+            }
+
+            .floating-card small {
+                font-size: 9px;
+            }
+
+            .floating-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+
+            .ecg-monitor {
+                width: 270px;
+            }
+
+            .trust-bar {
+                margin-left: 5%;
+                margin-right: 5%;
+                grid-template-columns: 1fr;
+            }
+
+            .trust-item {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding-bottom: 15px;
+            }
+
+            .trust-item:last-child {
+                border-bottom: none;
+            }
+
+            .professional-section,
+            .steps-section {
+                padding: 65px 5%;
+            }
+
+            .health-cta {
+                margin: 60px 5%;
+                padding: 40px 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+</div>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav>
+
+    <div class="logo">
+        ❤️ HeartGuard <span>AI</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="#features">Features</a>
+
+        <a href="#how-it-works">How It Works</a>
+
+        <a href="/history">History</a>
+
+        <a href="/predict">Prediction</a>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="medical-hero">
+
+
+    <div class="hero-left">
+
+        <div class="medical-badge">
+
+            <span class="online-dot"></span>
+
+            AI-Powered Healthcare Platform
+
+        </div>
+
+
+        <h1>
+
+            Smarter Heart Health
+            <span>Starts With AI.</span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            HeartGuard AI is an intelligent heart disease
+            prediction system designed to analyze health
+            parameters and provide an instant risk assessment
+            using Machine Learning.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a href="/predict"
+               class="prediction-btn">
+
+                ❤️ Analyze Heart Risk
+
+            </a>
+
+
+            <a href="#how-it-works"
+               class="hero-secondary">
+
+                Learn How It Works →
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Medical Visual -->
+
+    <div class="medical-visual">
+
+
+        <div class="medical-glow"></div>
+
+
+        <div class="medical-ring">
+
+
+            <div class="medical-heart">
+
+                ❤️
+
+            </div>
+
+
+        </div>
+
+
+        <!-- Floating Card -->
+
+        <div class="floating-card card-one">
+
+            <div class="floating-icon">
+
+                🩺
+
+            </div>
+
+            <div>
+
+                <strong>Health Analysis</strong>
+
+                <small>AI assessment active</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="floating-card card-two">
+
+            <div class="floating-icon">
+
+                📊
+
+            </div>
+
+            <div>
+
+                <strong>Risk Analysis</strong>
+
+                <small>Real-time prediction</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="floating-card card-three">
+
+            <div class="floating-icon">
+
+                🛡️
+
+            </div>
+
+            <div>
+
+                <strong>Private & Secure</strong>
+
+                <small>Local processing</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- ECG Monitor -->
+
+        <div class="ecg-monitor">
+
+            <div class="ecg-top">
+
+                <span>HEART MONITOR</span>
+
+                <span>● LIVE</span>
+
+            </div>
+
+            <div class="ecg-line">
+
+                ──╱╲──╱╲╱╲──╱╲──╱╲──
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TRUST BAR
+===================================================== -->
+
+<section class="trust-bar">
+
+    <div class="trust-item">
+
+        <div class="trust-icon">
+            🤖
+        </div>
+
+        <div>
+
+            <strong>AI Powered</strong>
+
+            <span>Machine Learning</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="trust-item">
+
+        <div class="trust-icon">
+            ⚡
+        </div>
+
+        <div>
+
+            <strong>Instant Results</strong>
+
+            <span>Fast analysis</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="trust-item">
+
+        <div class="trust-icon">
+            🔒
+        </div>
+
+        <div>
+
+            <strong>Privacy Focused</strong>
+
+            <span>Local processing</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="trust-item">
+
+        <div class="trust-icon">
+            🩺
+        </div>
+
+        <div>
+
+            <strong>Healthcare Focus</strong>
+
+            <span>Heart health</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section id="features"
+         class="professional-section">
+
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            WHY HEARTGUARD AI
+        </div>
+
+        <h2>
+            Intelligent Healthcare,
+            Simplified.
+        </h2>
+
+        <p>
+            Designed with a modern healthcare experience
+            to make heart risk analysis simple, fast and
+            understandable.
+        </p>
+
+    </div>
+
+
+    <div class="medical-features">
+
+
+        <div class="medical-feature">
+
+            <div class="feature-number">
+                01 / AI ANALYSIS
+            </div>
+
+            <div class="medical-feature-icon">
+                🤖
+            </div>
+
+            <h3>
+                Machine Learning Prediction
+            </h3>
+
+            <p>
+                Our trained Machine Learning model analyzes
+                multiple health parameters to identify
+                patterns associated with heart disease risk.
+            </p>
+
+        </div>
+
+
+        <div class="medical-feature">
+
+            <div class="feature-number">
+                02 / RISK INSIGHT
+            </div>
+
+            <div class="medical-feature-icon">
+                📊
+            </div>
+
+            <h3>
+                Clear Risk Assessment
+            </h3>
+
+            <p>
+                Get an easy-to-understand prediction result
+                with estimated heart disease probability
+                and model confidence.
+            </p>
+
+        </div>
+
+
+        <div class="medical-feature">
+
+            <div class="feature-number">
+                03 / USER EXPERIENCE
+            </div>
+
+            <div class="medical-feature-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Fast & Simple
+            </h3>
+
+            <p>
+                Enter health information through a clean
+                medical interface and receive the prediction
+                within seconds.
+            </p>
+
+        </div>
+
+
+        <div class="medical-feature">
+
+            <div class="feature-number">
+                04 / MONITORING
+            </div>
+
+            <div class="medical-feature-icon">
+                ❤️
+            </div>
+
+            <h3>
+                Heart-Focused Analysis
+            </h3>
+
+            <p>
+                The system focuses specifically on important
+                cardiovascular health parameters used by
+                the prediction model.
+            </p>
+
+        </div>
+
+
+        <div class="medical-feature">
+
+            <div class="feature-number">
+                05 / HISTORY
+            </div>
+
+            <div class="medical-feature-icon">
+                📋
+            </div>
+
+            <h3>
+                Prediction History
+            </h3>
+
+            <p>
+                Review previous prediction results and
+                probabilities through the dedicated
+                HeartGuard history dashboard.
+            </p>
+
+        </div>
+
+
+        <div class="medical-feature">
+
+            <div class="feature-number">
+                06 / PRIVACY
+            </div>
+
+            <div class="medical-feature-icon">
+                🛡️
+            </div>
+
+            <h3>
+                Privacy First
+            </h3>
+
+            <p>
+                This educational project processes prediction
+                information locally within the application
+                environment.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section id="how-it-works"
+         class="steps-section">
+
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            SIMPLE PROCESS
+        </div>
+
+        <h2>
+            How HeartGuard AI Works
+        </h2>
+
+        <p>
+            Three simple steps to generate an AI-based
+            heart disease risk prediction.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-circle">
+                1
+            </div>
+
+            <h3>
+                Enter Health Data
+            </h3>
+
+            <p>
+                Provide details such as age, gender,
+                blood pressure, cholesterol, heart rate
+                and other health parameters.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-circle">
+                2
+            </div>
+
+            <h3>
+                AI Analysis
+            </h3>
+
+            <p>
+                The Machine Learning model processes the
+                information and identifies patterns in the
+                provided data.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-circle">
+                3
+            </div>
+
+            <h3>
+                View Risk Result
+            </h3>
+
+            <p>
+                Receive a clear Low Risk or High Risk
+                prediction along with probability information.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="health-cta">
+
+
+    <div>
+
+        <h2>
+            Take the First Step
+            Toward Better Awareness.
+        </h2>
+
+        <p>
+            Explore your health parameters with HeartGuard AI
+            and understand what the Machine Learning model
+            predicts from the information you provide.
+        </p>
+
+    </div>
+
+
+    <a href="/predict"
+       class="cta-button">
+
+        Start Heart Analysis →
+
+    </a>
+
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="logo">
+
+        ❤️ HeartGuard <span>AI</span>
+
+    </div>
+
+
+    <p>
+        AI-Based Heart Disease Prediction System
+    </p>
+
+
+    <p class="disclaimer">
+
+        ⚠️ Educational Machine Learning Project.
+        This system does not provide medical diagnosis.
+
+    </p>
+
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

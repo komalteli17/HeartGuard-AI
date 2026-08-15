@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HeartGuard AI - Smart Heart Risk Assessment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         ANIMATED BACKGROUND
+    ====================================================== -->
+
+    <div class="background">
+
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+        <div class="circle circle3"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav>
+
+        <div class="logo">
+            ❤️ HeartGuard <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/predict">
+                Prediction
+            </a>
+
+            <a href="/history">
+                History
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         PREDICTION PAGE
+    ====================================================== -->
+
+    <section class="prediction-page">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <div class="prediction-header">
+
+
+            <!-- Animated AI Badge -->
+
+            <div class="ai-analysis-badge">
+
+                <span class="ai-status-dot"></span>
+
+                <span class="ai-icon">
+                    🤖
+                </span>
+
+                <span>
+                    AI Heart Analysis
+                </span>
+
+                <span class="ai-scan-line"></span>
+
+            </div>
+
+
+            <!-- Small Label -->
+
+            <div class="screening-label">
+
+                <span>SECURE</span>
+
+                <span>•</span>
+
+                <span>AI-POWERED</span>
+
+                <span>•</span>
+
+                <span>INSTANT ANALYSIS</span>
+
+            </div>
+
+
+            <!-- Main Heading -->
+
+            <h1>
+
+                Smart Heart Risk
+
+                <span>
+                    Assessment
+                </span>
+
+            </h1>
+
+
+            <!-- Description -->
+
+            <p>
+
+                Advanced machine learning analysis for
+                early heart disease risk screening.
+
+                Enter the patient's clinical parameters
+                below to generate an intelligent risk assessment.
+
+            </p>
+
+
+            <!-- Trust Indicators -->
+
+            <div class="trust-indicators">
+
+                <div class="trust-item">
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Secure
+                        </strong>
+
+                        <small>
+                            Local Processing
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="trust-item">
+
+                    <span>
+                        ⚡
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Instant
+                        </strong>
+
+                        <small>
+                            Fast Analysis
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="trust-item">
+
+                    <span>
+                        🧠
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            ML Powered
+                        </strong>
+
+                        <small>
+                            KNN Model
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FORM CONTAINER
+        ================================================== -->
+
+        <div class="form-container">
+
+
+            <form action="/predict"
+                  method="POST">
+
+
+                <!-- =================================================
+                     SECTION 01 - PERSONAL INFORMATION
+                ================================================== -->
+
+                <div class="form-section">
+
+
+                    <div class="section-number">
+                        01
+                    </div>
+
+
+                    <div class="section-title">
+
+                        <span class="section-icon">
+                            👤
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Patient Profile
+                            </strong>
+
+                            <small>
+                                Basic patient information
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- Age -->
+
+                        <div class="input-group">
+
+                            <label for="age">
+                                Age
+                            </label>
+
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                placeholder="Enter age"
+                                min="1"
+                                max="120"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Gender -->
+
+                        <div class="input-group">
+
+                            <label for="sex">
+                                Gender
+                            </label>
+
+                            <select
+                                id="sex"
+                                name="sex"
+                                required
+                            >
+
+                                <option value="">
+                                    Select gender
+                                </option>
+
+                                <option value="Female">
+                                    Female
+                                </option>
+
+                                <option value="Male">
+                                    Male
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SECTION 02 - CARDIOVASCULAR PARAMETERS
+                ================================================== -->
+
+                <div class="form-section">
+
+
+                    <div class="section-number">
+                        02
+                    </div>
+
+
+                    <div class="section-title">
+
+                        <span class="section-icon heart-icon">
+                            ❤️
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Cardiovascular Parameters
+                            </strong>
+
+                            <small>
+                                Essential heart measurements
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- Chest Pain -->
+
+                        <div class="input-group">
+
+                            <label for="cp">
+                                Chest Pain Type
+                            </label>
+
+                            <select
+                                id="cp"
+                                name="cp"
+                                required
+                            >
+
+                                <option value="">
+                                    Select chest pain type
+                                </option>
+
+                                <option value="typical angina">
+                                    Typical Angina
+                                </option>
+
+                                <option value="atypical angina">
+                                    Atypical Angina
+                                </option>
+
+                                <option value="non-anginal">
+                                    Non-Anginal Pain
+                                </option>
+
+                                <option value="asymptomatic">
+                                    Asymptomatic
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Blood Pressure -->
+
+                        <div class="input-group">
+
+                            <label for="trestbps">
+                                Resting Blood Pressure
+                            </label>
+
+                            <input
+                                type="number"
+                                id="trestbps"
+                                name="trestbps"
+                                placeholder="e.g. 120"
+                                min="50"
+                                max="250"
+                                required
+                            >
+
+                            <small>
+                                mm Hg
+                            </small>
+
+                        </div>
+
+
+                        <!-- Cholesterol -->
+
+                        <div class="input-group">
+
+                            <label for="chol">
+                                Cholesterol
+                            </label>
+
+                            <input
+                                type="number"
+                                id="chol"
+                                name="chol"
+                                placeholder="e.g. 200"
+                                min="50"
+                                max="700"
+                                required
+                            >
+
+                            <small>
+                                mg/dL
+                            </small>
+
+                        </div>
+
+
+                        <!-- Maximum Heart Rate -->
+
+                        <div class="input-group">
+
+                            <label for="thalch">
+                                Maximum Heart Rate
+                            </label>
+
+                            <input
+                                type="number"
+                                id="thalch"
+                                name="thalch"
+                                placeholder="e.g. 150"
+                                min="50"
+                                max="250"
+                                required
+                            >
+
+                            <small>
+                                bpm
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SECTION 03 - CLINICAL INFORMATION
+                ================================================== -->
+
+                <div class="form-section">
+
+
+                    <div class="section-number">
+                        03
+                    </div>
+
+
+                    <div class="section-title">
+
+                        <span class="section-icon">
+                            🩺
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Clinical Indicators
+                            </strong>
+
+                            <small>
+                                Medical and diagnostic parameters
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- FBS -->
+
+                        <div class="input-group">
+
+                            <label for="fbs">
+                                Fasting Blood Sugar
+                            </label>
+
+                            <select
+                                id="fbs"
+                                name="fbs"
+                                required
+                            >
+
+                                <option value="">
+                                    Select
+                                </option>
+
+                                <option value="False">
+                                    Normal
+                                </option>
+
+                                <option value="True">
+                                    High
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Rest ECG -->
+
+                        <div class="input-group">
+
+                            <label for="restecg">
+                                Resting ECG
+                            </label>
+
+                            <select
+                                id="restecg"
+                                name="restecg"
+                                required
+                            >
+
+                                <option value="">
+                                    Select ECG result
+                                </option>
+
+                                <option value="normal">
+                                    Normal
+                                </option>
+
+                                <option value="st-t abnormality">
+                                    ST-T Abnormality
+                                </option>
+
+                                <option value="lv hypertrophy">
+                                    LV Hypertrophy
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Exercise Angina -->
+
+                        <div class="input-group">
+
+                            <label for="exang">
+                                Exercise Induced Angina
+                            </label>
+
+                            <select
+                                id="exang"
+                                name="exang"
+                                required
+                            >
+
+                                <option value="">
+                                    Select
+                                </option>
+
+                                <option value="False">
+                                    No
+                                </option>
+
+                                <option value="True">
+                                    Yes
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ST Depression -->
+
+                        <div class="input-group">
+
+                            <label for="oldpeak">
+                                ST Depression
+                            </label>
+
+                            <input
+                                type="number"
+                                id="oldpeak"
+                                name="oldpeak"
+                                placeholder="e.g. 1.0"
+                                min="0"
+                                max="10"
+                                step="0.1"
+                                required
+                            >
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SECTION 04 - DIAGNOSTIC INFORMATION
+                ================================================== -->
+
+                <div class="form-section">
+
+
+                    <div class="section-number">
+                        04
+                    </div>
+
+
+                    <div class="section-title">
+
+                        <span class="section-icon">
+                            📊
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Diagnostic Parameters
+                            </strong>
+
+                            <small>
+                                Additional clinical indicators
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- Slope -->
+
+                        <div class="input-group">
+
+                            <label for="slope">
+                                ST Slope
+                            </label>
+
+                            <select
+                                id="slope"
+                                name="slope"
+                                required
+                            >
+
+                                <option value="">
+                                    Select slope
+                                </option>
+
+                                <option value="upsloping">
+                                    Upsloping
+                                </option>
+
+                                <option value="flat">
+                                    Flat
+                                </option>
+
+                                <option value="downsloping">
+                                    Downsloping
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Major Vessels -->
+
+                        <div class="input-group">
+
+                            <label for="ca">
+                                Number of Major Vessels
+                            </label>
+
+                            <select
+                                id="ca"
+                                name="ca"
+                                required
+                            >
+
+                                <option value="">
+                                    Select
+                                </option>
+
+                                <option value="0">
+                                    0
+                                </option>
+
+                                <option value="1">
+                                    1
+                                </option>
+
+                                <option value="2">
+                                    2
+                                </option>
+
+                                <option value="3">
+                                    3
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Thalassemia -->
+
+                        <div class="input-group">
+
+                            <label for="thal">
+                                Thalassemia
+                            </label>
+
+                            <select
+                                id="thal"
+                                name="thal"
+                                required
+                            >
+
+                                <option value="">
+                                    Select result
+                                </option>
+
+                                <option value="normal">
+                                    Normal
+                                </option>
+
+                                <option value="fixed defect">
+                                    Fixed Defect
+                                </option>
+
+                                <option value="reversable defect">
+                                    Reversible Defect
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Dataset -->
+
+                        <div class="input-group">
+
+                            <label for="dataset">
+                                Dataset Source
+                            </label>
+
+                            <select
+                                id="dataset"
+                                name="dataset"
+                                required
+                            >
+
+                                <option value="Cleveland">
+                                    Cleveland
+                                </option>
+
+                                <option value="Hungary">
+                                    Hungary
+                                </option>
+
+                                <option value="Switzerland">
+                                    Switzerland
+                                </option>
+
+                                <option value="VA Long Beach">
+                                    VA Long Beach
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     AI ANALYSIS PANEL
+                ================================================== -->
+
+                <div class="ai-analysis-panel">
+
+                    <div class="ai-panel-icon">
+                        🧠
+                    </div>
+
+                    <div class="ai-panel-content">
+
+                        <strong>
+                            Ready for AI Analysis
+                        </strong>
+
+                        <p>
+                            Your entered parameters will be
+                            processed by the trained KNN machine
+                            learning model.
+                        </p>
+
+                    </div>
+
+                    <div class="ai-live">
+
+                        <span></span>
+
+                        READY
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SUBMIT
+                ================================================== -->
+
+                <div class="form-submit">
+
+
+                    <button
+                        type="submit"
+                        class="prediction-btn"
+                    >
+
+                        <span class="button-heart">
+                            ❤️
+                        </span>
+
+                        Run AI Risk Assessment
+
+                    </button>
+
+
+                    <p>
+
+                        🔒 Your information is processed locally
+                        for this educational project.
+
+                    </p>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="logo">
+
+            ❤️ HeartGuard <span>AI</span>
+
+        </div>
+
+        <p>
+
+            AI-Based Heart Disease Risk Assessment System
+
+        </p>
+
+        <p class="disclaimer">
+
+            ⚠️ Educational project only.
+            This system does not provide medical diagnosis.
+
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
